@@ -168,7 +168,7 @@ with left:
         title_font={"size": 13},
     )
     charges_fig.update_yaxes(gridcolor="#eef2f7")
-    st.plotly_chart(charges_fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(charges_fig, width="stretch", config={"displayModeBar": False})
 with right:
     contract_counts = train["Contract"].value_counts().rename(
         index={"Month-to-month": "Mensual", "One year": "Anual", "Two year": "Bienal"}
@@ -191,7 +191,7 @@ with right:
         title_font={"size": 13},
     )
     contract_fig.update_yaxes(gridcolor="#eef2f7")
-    st.plotly_chart(contract_fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(contract_fig, width="stretch", config={"displayModeBar": False})
 
 spacer(20)
 section(

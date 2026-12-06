@@ -24,7 +24,9 @@ def _driver_phrase(driver: dict) -> str:
     key = driver["feature"]
     value = pretty_value(key, driver["value"])
     if key == "tenure":
-        return f"{value} meses de antigüedad"
+        months = float(driver["value"])
+        amount = f"{months:.0f}" if months.is_integer() else f"{months:.1f}"
+        return f"{amount} meses de antigüedad"
     if key == "MonthlyCharges":
         return f"un cargo mensual de {value} USD"
     if key == "TotalCharges":
@@ -35,7 +37,7 @@ def _driver_phrase(driver: dict) -> str:
         return f"pago con {value.lower()}"
     if key == "InternetService":
         return f"internet {value.lower()}"
-    return f"{driver['label'].lower()} = {value}"
+    return f"{driver['label']} = {value}"
 
 
 def _driver_actions(values: dict) -> list[str]:

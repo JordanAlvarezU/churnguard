@@ -56,7 +56,7 @@ for column, case in zip(preset_cols, PRESETS):
         if st.button(
             f"Caso {case['id'].upper()} · {case['name'].split(',')[0]}",
             key=f"preset_{case['id']}",
-            use_container_width=True,
+            width="stretch",
         ):
             ss.case_id = case["id"]
             ss.case_values = dict(case["values"])
@@ -127,7 +127,7 @@ with form_column:
         submitted = st.form_submit_button(
             "Calcular riesgo de abandono",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         )
 
     if submitted:
@@ -220,7 +220,7 @@ with result_column:
             paper_bgcolor="rgba(0,0,0,0)",
             font={"family": "Inter, sans-serif"},
         )
-        st.plotly_chart(gauge, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(gauge, width="stretch", config={"displayModeBar": False})
         caption(
             f"Línea negra = umbral operativo ({thresholds['operating']:.1%}). Todo cliente a su derecha "
             f"entra en la lista de contacto del {RETENTION_CAPACITY:.0%} de mayor riesgo."
@@ -248,7 +248,7 @@ with result_column:
             st.dataframe(
                 drivers_df[["Variable", "Valor del cliente", "Valor típico", "Efecto"]],
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
                 column_config={
                     "Variable": st.column_config.TextColumn(width="medium"),
                     "Valor del cliente": st.column_config.TextColumn(width="small"),
@@ -295,10 +295,10 @@ with result_column:
                 ),
                 file_name="caso_churnguard.json",
                 mime="application/json",
-                use_container_width=True,
+                width="stretch",
             )
 
-        if st.button("Limpiar resultado", use_container_width=True):
+        if st.button("Limpiar resultado", width="stretch"):
             ss.result = None
             st.rerun()
 

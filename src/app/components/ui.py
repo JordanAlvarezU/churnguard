@@ -190,15 +190,16 @@ div[data-testid="stForm"] { border: 1px solid var(--cg-line); border-radius: 16p
 [data-baseweb="tab"] { border-radius: 8px 8px 0 0; font-size: 13px; font-weight: 600; }
 .stTextInput input, .stNumberInput input { font-size: 13px; }
 [data-testid="stDataFrame"] { border-radius: 12px; overflow: hidden; border:1px solid var(--cg-line); }
+[data-testid="stMarkdownContainer"] { min-width: 0; max-width: 100%; }
 [data-testid="stExpander"] { border:1px solid var(--cg-line); border-radius:12px; background:#fff; }
 
 /* ----------------------------------------------------------------- tables */
-.cg-table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--cg-line); border-radius:14px; }
+.cg-table-wrap { overflow-x:auto; width:100%; max-width:100%; min-width:0; background:#fff; border:1px solid var(--cg-line); border-radius:14px; }
 .cg-table { width:100%; border-collapse: collapse; font-size: 12.8px; }
 .cg-table thead th {
   background:#f8fafc; color:#475569; font-size:10.5px; font-weight:800;
-  letter-spacing:.06em; text-transform:uppercase; padding:11px 14px; border-bottom:1px solid var(--cg-line);
-  white-space:nowrap;
+  letter-spacing:.06em; text-transform:uppercase; padding:11px 12px; border-bottom:1px solid var(--cg-line);
+  line-height:1.35;
 }
 .cg-table tbody td { padding:11px 14px; border-bottom:1px solid #f1f5f9; color:#334155; line-height:1.5; vertical-align:top; }
 .cg-table tbody tr:last-child td { border-bottom:none; }
