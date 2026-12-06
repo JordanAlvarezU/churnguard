@@ -1,0 +1,202 @@
+{
+  "project": "ChurnGuard",
+  "created_at": "2026-12-06T18:55:35+00:00",
+  "dataset": {
+    "name": "Telco Customer Churn (IBM/Kaggle)",
+    "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "rows": 7043,
+    "columns_raw": 21,
+    "features": 19,
+    "churn_rate": 0.2654
+  },
+  "training": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "selected_model": "Regresión logística",
+    "calibration": "isotonic",
+    "brier_oof_uncalibrated": 0.1653,
+    "brier_oof_calibrated": 0.1354,
+    "parameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 3000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "train_rows": 5634,
+    "test_rows": 1409
+  },
+  "thresholds": {
+    "operating": 0.3691,
+    "high": 0.5932,
+    "capacity": 0.3,
+    "policy": "El umbral operativo se fija en el percentil 70 de riesgo de la base de entrenamiento, equivalente a contactar al 30% de mayor riesgo. El umbral alto corresponde al 15 % superior."
+  },
+  "baselines": {
+    "tenure": 29.0,
+    "MonthlyCharges": 70.5,
+    "TotalCharges": 1394.925,
+    "gender": "Male",
+    "SeniorCitizen": "No",
+    "Partner": "No",
+    "Dependents": "No",
+    "PhoneService": "Yes",
+    "MultipleLines": "No",
+    "InternetService": "Fiber optic",
+    "OnlineSecurity": "No",
+    "OnlineBackup": "No",
+    "DeviceProtection": "No",
+    "TechSupport": "No",
+    "StreamingTV": "No",
+    "StreamingMovies": "No",
+    "Contract": "Month-to-month",
+    "PaperlessBilling": "Yes",
+    "PaymentMethod": "Electronic check"
+  },
+  "importance": [
+    {
+      "feature": "tenure",
+      "label": "Antigüedad",
+      "importance": 0.154840218037149,
+      "std": 0.004775665002772998
+    },
+    {
+      "feature": "Contract",
+      "label": "Tipo de contrato",
+      "importance": 0.03853070345397715,
+      "std": 0.004339788735100475
+    },
+    {
+      "feature": "InternetService",
+      "label": "Tipo de internet",
+      "importance": 0.03697085949004111,
+      "std": 0.007913241403953943
+    },
+    {
+      "feature": "MonthlyCharges",
+      "label": "Cargo mensual",
+      "importance": 0.031514893177297276,
+      "std": 0.005434311579892596
+    },
+    {
+      "feature": "TotalCharges",
+      "label": "Cargo acumulado",
+      "importance": 0.011922679480224286,
+      "std": 0.0024173778911375874
+    },
+    {
+      "feature": "OnlineSecurity",
+      "label": "Seguridad en línea",
+      "importance": 0.004313208814487624,
+      "std": 0.0014204080085487786
+    },
+    {
+      "feature": "PaymentMethod",
+      "label": "Método de pago",
+      "importance": 0.0038026040455708342,
+      "std": 0.001711307579695326
+    },
+    {
+      "feature": "StreamingMovies",
+      "label": "Películas en streaming",
+      "importance": 0.00367408096308357,
+      "std": 0.0018254766076323367
+    },
+    {
+      "feature": "TechSupport",
+      "label": "Soporte técnico",
+      "importance": 0.0032815365935570883,
+      "std": 0.0012426605652708675
+    },
+    {
+      "feature": "StreamingTV",
+      "label": "TV en streaming",
+      "importance": 0.003169288795887337,
+      "std": 0.0024554922811106197
+    },
+    {
+      "feature": "PaperlessBilling",
+      "label": "Facturación electrónica",
+      "importance": 0.0020868531865975036,
+      "std": 0.0017662924096669193
+    },
+    {
+      "feature": "OnlineBackup",
+      "label": "Respaldo en línea",
+      "importance": 0.0016099615076597407,
+      "std": 0.001464392086053182
+    },
+    {
+      "feature": "MultipleLines",
+      "label": "Líneas múltiples",
+      "importance": 0.0015145056705159199,
+      "std": 0.0012268784352383203
+    },
+    {
+      "feature": "DeviceProtection",
+      "label": "Protección de dispositivos",
+      "importance": 0.001052855924978746,
+      "std": 0.0011654252330191338
+    },
+    {
+      "feature": "SeniorCitizen",
+      "label": "Adulto mayor",
+      "importance": 0.0009699294737658182,
+      "std": 0.0004416234237588141
+    },
+    {
+      "feature": "Dependents",
+      "label": "Tiene dependientes",
+      "importance": 0.00034358934614696633,
+      "std": 0.001091449459967595
+    },
+    {
+      "feature": "PhoneService",
+      "label": "Servicio telefónico",
+      "importance": 7.982639696200167e-05,
+      "std": 0.0001176782095412846
+    },
+    {
+      "feature": "gender",
+      "label": "Género",
+      "importance": -0.00021597044614938277,
+      "std": 0.00021275169269056906
+    },
+    {
+      "feature": "Partner",
+      "label": "Tiene pareja",
+      "importance": -0.00024012503552144348,
+      "std": 0.00019122014580378547
+    }
+  ],
+  "success_criteria": {
+    "min_roc_auc": 0.82,
+    "min_recall_at_capacity": 0.6,
+    "min_precision_at_capacity": 0.45,
+    "min_lift_at_capacity": 2.0
+  },
+  "success_checks": {
+    "auc": true,
+    "recall": true,
+    "precision": true,
+    "lift": true
+  },
+  "versions": {
+    "python": "3.14.5",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.3",
+    "numpy": "2.4.6",
+    "joblib": "1.6.0"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "cv_comparison": {
+    "Regresión logística": {
+      "roc_auc": 0.846,
+      "roc_auc_std": 0.0124,
+      "pr_auc": 0.6601,
+      "recall": 0.8013,
+      "precision": 0.5169,
+      "f1": 0.6282,
+      "balanced_accuracy": 0.7654,
+      "brier_oof": 0.1653,
+      "recall_at_capacity": 0.6676
+    },
+    "Random Forest": {
+      "roc_auc": 0.8452,
+      "roc_auc_std": 0.0091,
+      "pr_auc": 0.6542,
+      "recall": 0.7258,
+      "precision": 0.5555,
+      "f1": 0.6292,
+      "balanced_accuracy": 0.758,
+      "brier_oof": 0.1498,
+      "recall_at_capacity": 0.6682
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.8435,
+      "roc_auc_std": 0.0093,
+      "pr_auc": 0.6529,
+      "recall": 0.5037,
+      "precision": 0.6563,
+      "f1": 0.5697,
+      "balanced_accuracy": 0.7041,
+      "brier_oof": 0.1366,
+      "recall_at_capacity": 0.6629
+    }
+  },
+  "selected_model": "Regresión logística",
+  "calibration": {
+    "applied": true,
+    "method": "isotonic",
+    "brier_uncalibrated": 0.1653,
+    "brier_calibrated": 0.1354
+  },
+  "thresholds": {
+    "operating": 0.3691,
+    "high": 0.5932,
+    "capacity": 0.3,
+    "policy": "El umbral operativo se fija en el percentil 70 de riesgo de la base de entrenamiento, equivalente a contactar al 30% de mayor riesgo. El umbral alto corresponde al 15 % superior."
+  },
+  "test": {
+    "threshold": 0.3691,
+    "n": 1409,
+    "positives": 374,
+    "prevalence": 0.2654,
+    "accuracy": 0.7743,
+    "balanced_accuracy": 0.7354,
+    "roc_auc": 0.8414,
+    "pr_auc": 0.628,
+    "precision": 0.5648,
+    "recall": 0.6524,
+    "f1": 0.6055,
+    "specificity": 0.8184,
+    "matthews_corrcoef": 0.4508,
+    "brier": 0.1388,
+    "log_loss": 0.4247,
+    "flagged": 432,
+    "flag_rate": 0.3066,
+    "lift": 2.13,
+    "confusion": {
+      "tn": 847,
+      "fp": 188,
+      "fn": 130,
+      "tp": 244
+    },
+    "recall_at_capacity": 0.6444,
+    "cost_analysis": {
+      "assumptions": {
+        "cost_false_positive_usd": 50.0,
+        "cost_false_negative_usd": 600.0
+      },
+      "do_nothing_usd": 224400.0,
+      "campaign_usd": 87400.0,
+      "contact_all_usd": 148450.0,
+      "savings_usd": 137000.0,
+      "roi": 1.57,
+      "contacted": 432
+    }
+  },
+  "success": {
+    "criteria": {
+      "min_roc_auc": 0.82,
+      "min_recall_at_capacity": 0.6,
+      "min_precision_at_capacity": 0.45,
+      "min_lift_at_capacity": 2.0
+    },
+    "checks": {
+      "auc": true,
+      "recall": true,
+      "precision": true,
+      "lift": true
+    },
+    "met": true
+  },
+  "generated_at": "2026-12-06T18:55:35+00:00"
+}
