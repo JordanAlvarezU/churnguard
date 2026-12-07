@@ -5,7 +5,8 @@
 Proyecto final de **Tecnologías Emergentes I** · Unidad 4: Fundamentos de Machine Learning
 Autor: **Jordan Rolando Alvarez Romay**
 
-> **Demo pública:** _(se añadirá la URL al desplegar)_
+> **Demo pública:** [jordanalvarezu-churnguard-app-n8b3dk.streamlit.app](https://jordanalvarezu-churnguard-app-n8b3dk.streamlit.app)
+> **Repositorio:** [github.com/JordanAlvarezU/churnguard](https://github.com/JordanAlvarezU/churnguard)
 >
 > La aplicación no simula resultados: carga el modelo entrenado (`models/churn_model.joblib`) y calcula cada probabilidad con el mismo pipeline que se usó en entrenamiento.
 
@@ -128,8 +129,8 @@ Requisitos: **Python 3.11+** (probado con 3.14.5) y Git.
 
 ```powershell
 # 1. Clonar el repositorio
-git clone <URL-del-repositorio>
-cd ProyectoFinal
+git clone https://github.com/JordanAlvarezU/churnguard.git
+cd churnguard
 
 # 2. Crear y activar el entorno virtual (Windows PowerShell)
 python -m venv .venv
@@ -165,11 +166,22 @@ El entrenamiento es determinista con `random_state = 42`: vuelve a producir las 
 
 La aplicación no necesita variables de entorno ni secretos: todos los artefactos están versionados en el repositorio.
 
-### Streamlit Community Cloud
+### Streamlit Community Cloud (despliegue actual)
+
+La app está publicada en <https://jordanalvarezu-churnguard-app-n8b3dk.streamlit.app>, conectada a la rama `main` del repositorio con esta configuración:
+
+| Parámetro | Valor |
+|---|---|
+| Repositorio | `JordanAlvarezU/churnguard` |
+| Rama | `main` |
+| Main file path | `app.py` |
+| Python | 3.14 |
+
+Para replicarlo desde cero:
 
 1. Subir el proyecto a un repositorio público de GitHub.
 2. En [share.streamlit.io](https://share.streamlit.io), crear una app nueva y seleccionar el repositorio.
-3. Indicar `app.py` como *main file* y elegir Python 3.13.
+3. Indicar `app.py` como *main file* y elegir la versión de Python disponible.
 4. Desplegar. La primera carga instala `requirements.txt` y arranca la app.
 5. Verificar en una ventana de incógnito: navegación, las siete páginas, una predicción y la paridad mostrada.
 
@@ -178,6 +190,8 @@ La aplicación no necesita variables de entorno ni secretos: todos los artefacto
 Crear un Space con SDK **Streamlit**, subir el repositorio y dejar `app.py` en la raíz. El Space instala `requirements.txt` automáticamente.
 
 > Nota de compatibilidad: el modelo se serializó con scikit-learn 1.9.1 y esa versión está fijada en `requirements.txt`. Si se cambia la versión de scikit-learn, hay que reentrenar (`python -m src.models.train`) para evitar avisos de deserialización.
+
+> Nota sobre Hugging Face: en diciembre de 2026 la API rechaza crear Spaces con SDK `streamlit` o `docker` en hardware gratuito (responde `402 Payment Required`); por eso la demo quedó en Streamlit Community Cloud.
 
 ---
 
